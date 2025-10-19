@@ -1,0 +1,370 @@
+@font-face {
+    font-family: 'AlieronRegular';
+    src: url('Fonts/aileron.regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'AlieronBold';
+    src: url('Fonts/aileron.heavy.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+* {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: 'AlieronRegular', Arial, sans-serif;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'AlieronBold', Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 180px;
+  margin-top: 25px;
+  background: #fff;
+  border-top: 2px solid #99ca14;    /* 👈 top border */
+  border-bottom: 2px solid #99ca14;
+  margin-bottom: 1px;
+}
+.navbar nav ul {
+  list-style: none; display: flex; gap: 20px;
+}
+.navbar nav ul li a {
+  text-decoration: none; color: #062b5e; font-weight: 600;
+}
+.navbar nav ul li a.active {
+  border-bottom: 4px solid #99ca14;
+}
+.auth-buttons button {
+  margin-left: 10px; padding: 6px 14px;
+  border: none; border-radius: 20px; cursor: pointer;
+  background: #1b4e9b; color: #fff; 
+  padding: 12px 30px;
+}
+.signin 
+{  }
+
+.register 
+{ }
+
+.navbar .logo img {
+  height: 40px;
+  width: 150px;
+  object-fit: fill;
+}
+
+
+/* Here */
+.hero {
+  background-image: url("/Project Images/Aboutus/AboutusImg.png"); /* use your actual image name and folder */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff; 
+  text-align: center;
+  padding: 130px 20px;
+}
+.hero h1 { font-size: 2.5rem; }
+
+
+/* Here */
+
+
+.top-newsletterNew{
+  background-image: url("./Project Images/Aboutus/Group\ 69.png"); /* use your actual image name and folder */
+  background-size:contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center; padding: 60px 20px;
+  width: 1000px;
+  height: 400px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+.top-newsletterNew1{
+  background-image: url("./Project Images/Aboutus/Group\ 70.png"); /* use your actual image name and folder */
+  background-size:contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center; padding: 60px 20px;
+  width: 1000px;
+  height: 400px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  margin-top: 30px;
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  margin-bottom: 70px;
+}
+
+.about-section {
+  width: 100%;
+  padding: 60px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.about-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 80%;
+  max-width: 1000px;
+}
+
+.about-text-card {
+  background-color: rgb(240, 240, 240);
+  width: 500px;
+  border-radius: 10px;
+  padding: 30px 40px;
+  display: flex;
+  align-items: center;
+  height: 600px;
+}
+
+.about-text {
+  color: #1a1a1a;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.about-text h3 {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.about-text ul {
+  padding-left: 20px;
+  margin-bottom: 25px;
+}
+
+.about-text li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.about-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.about-image {
+  width: 440px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 430px;
+  border-radius: 15px; /* soft navy-blue border like in your image */
+  object-fit: cover;
+}
+
+
+.FisrtBlack_Section {
+  idth: 100%;
+  background-color: #262626;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.principles-section {
+  max-width: 1100px;
+  width: 90%;
+  text-align: center;
+}
+
+.principles-section h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+.principles-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch; /* allows divider to stretch full height */
+  gap: 40px;
+}
+
+.principles-column {
+  flex: 1;
+  text-align: left;
+}
+
+.value h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.value p {
+  font-size: 20px;
+  width: 400px;
+  line-height: 1.6;
+  color: #e0e0e0;
+  margin-bottom: 30px;
+}
+
+.divider {
+  width: 4px;
+  background-color: #ffffff;
+}
+
+.info_txt1{
+    font-size: 35px;
+    width: 600px;
+}
+.right_info{
+    width: 500px;
+}
+.rightinfo_txt{
+    line-height: 24px;
+    margin-bottom: 10px;
+}
+.p-div{
+    display: flex;
+    gap: 45px;
+}
+.numb_info{
+    font-size: 22px;
+}
+.plus_g{
+    color: #99ca14;
+}
+.small_txt{
+    font-size: 12px;
+    font-style: normal;
+}
+
+.fifth-section{
+    background-color: #EFEFEF; height: 800px; display: flex; 
+    flex-direction: column; justify-content: center; align-items: center;
+}
+.subd_blog{
+    display: flex; align-items: center; justify-content: space-between; width: 85%; height: 100px; gap: 40px;
+}
+.hblog{
+    font-size: 32px; width: 400px;
+}
+.pblog{
+    font-size: 15px; width: 430px; line-height: 20px;
+    text-align: right; 
+}
+.sympsub_div{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 35px;
+}
+.sympmain_div{
+    display: flex; align-items: center; justify-content: space-between; width: 85%; height: 500px; margin-top: 30px;
+}
+.symp_div{
+    background-color: white;
+    height: 480px; border-radius: 20px;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    gap: 25px;
+}
+.symp_h{
+    font-size: 20px; width: 300px; line-height: 25px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+.symp_p{
+    font-size: 14px; color: #656565; line-height: 20px; width: 350px;
+}
+
+
+
+
+/* Newsletter */
+.newsletter {
+  background-image: url("./Project Images/Home/footerbg.png"); /* use your actual image name and folder */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center; padding: 60px 20px;
+  max-width: 85%;
+  height: 400px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  margin-top: 50px;
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 25px;
+}
+.newsletter-form {
+  margin-top: 20px; display: flex; justify-content: center; gap: 10px;
+  background-color: #fff; padding: 10px; border-radius: 30px;
+}
+.newsletter-form input {
+  padding: 15px; border-radius: 5px; border: none; width: 250px;
+  outline: none; 
+  font-size: 15px; color: #656565;
+}
+.newsletter-form input::placeholder {
+  font-size: 15px;
+}
+.newsletter-form button {
+  padding: 10px 25px; border-radius: 30px; border: none;
+  font-size: 15px;
+  background: #99ca14; color: #fff; cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  display: flex; justify-content: space-between;
+  background: #f9f9f9; padding: 40px 50px; flex-wrap: wrap;
+  max-width: 90%;
+  margin: 0 auto;
+  color: #656565;
+}
+.logoImg { 
+  height: 50px;
+  width: 150px;
+  object-fit: fill;
+  margin-bottom: 10px; 
+}
+.footer-left p { margin-bottom: 25px; max-width: 280px; }
+.sImg{
+  height: 30px;
+  width: 120px;
+  object-fit: fill;
+  margin-bottom: 20px;
+}
+.footer-right { display: flex; gap: 40px; }
+.footer-right h4 { margin-bottom: 10px; font-size: 18px; }
+.footer-right a { display: block; margin-bottom: 8px; text-decoration: none; color: #656565; }
+.footer-bottom {
+  text-align: center; padding: 15px;
+  border-top: 1px solid #ddd; font-size: 14px; color: #555;
+  width: 100%;
+  display: flex; flex-direction: row; justify-content:space-between; 
+  align-items: center;
+}
+.footer-container {
+  max-width: 90%;
+  display: flex; justify-content: center; align-items: center;
+  margin: 0 auto;
+}
+.btn-getIt{
+  margin-top: 15px;
+  padding: 6px 14px;
+  border: none; border-radius: 20px; cursor: pointer;
+  background: #1b4e9b; color: #fff; 
+  padding: 12px 30px;
+}

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking: Primary Care Page</title>
+    <style>
+        @font-face {
+        font-family: 'AlieronRegular';
+        src: url('Fonts/aileron.regular.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'AlieronBold';
+            src: url('Fonts/aileron.heavy.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        * {
+        margin: 0; padding: 0;
+        box-sizing: border-box;
+        font-family: 'AlieronRegular', Arial, sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'AlieronBold', Arial, sans-serif;
+        }
+        
+        .primary-carebody {
+            background-color: #f0f2f5;
+            padding: 100px 20px;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .patient-form-container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #eaeaea;
+            font-weight: 600;
+        }
+        
+        .form-section {
+            margin-bottom: 35px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            gap: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .gender-group {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+            gap: 20px;
+        }
+        
+        .gender-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .gender-option input {
+            margin-right: 8px;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-top: 30px;
+        }
+        
+        .submit-btn {
+            background-color: #1b4e9b;
+            font-size: 20px;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+        
+        .clear-btn {
+            background-color: rgb(228, 7, 7);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .clear-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Overlay Styles */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .confirmation-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .checkmark {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .confirmation-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .confirmation-message {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        
+        .close-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .close-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+            
+            .patient-form-container {
+                padding: 25px 20px;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+            
+            .form-row {
+                gap: 15px;
+            }
+            
+            .confirmation-box {
+                padding: 30px 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .submit-btn, .clear-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        .navbar {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 10px 180px;
+        margin-top: 25px;
+        background: #fff;
+        border-top: 2px solid #99ca14;    /* 👈 top border */
+        border-bottom: 2px solid #99ca14;
+        margin-bottom: 1px;
+        }
+        .navbar nav ul {
+        list-style: none; display: flex; gap: 20px;
+        }
+        .navbar nav ul li a {
+        text-decoration: none; color: #062b5e; font-weight: 600;
+        }
+        .navbar nav ul li a.active {
+        border-bottom: 4px solid #99ca14;
+        }
+        .auth-buttons button {
+        margin-left: 10px; padding: 6px 14px;
+        border: none; border-radius: 20px; cursor: pointer;
+        background: #1b4e9b; color: #fff; 
+        padding: 12px 30px;
+        }
+        .signin 
+        {  }
+
+        .register 
+        { }
+
+        .navbar .logo img {
+        height: 40px;
+        width: 150px;
+        object-fit: fill;
+        }
+        /* Hero */
+        .hero {
+         position: relative;    
+        background-image: url("../Project Images/Bookings/BookingGreen.png"); /* use your actual image name and folder */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: #ffffff; 
+        text-align: center;
+        padding: 130px 20px;
+        }
+        .hero h1 { font-size: 2.5rem; }
+        .corner-link {
+        position: absolute;
+        top: 40px;   /* adjust spacing from top */
+        left: 180px;  /* adjust spacing from left */
+        display: inline-block;
+        }
+
+
+        /* Here */
+
+
+
+        /* Footer */
+        .footer {
+        display: flex; justify-content: space-between;
+        background: #f9f9f9; padding: 40px 50px; flex-wrap: wrap;
+        max-width: 90%;
+        margin: 0 auto;
+        color: #656565;
+        }
+        .logoImg { 
+        height: 50px;
+        width: 150px;
+        object-fit: fill;
+        margin-bottom: 10px; 
+        }
+        .footer-left p { margin-bottom: 25px; max-width: 280px; }
+        .sImg{
+        height: 30px;
+        width: 120px;
+        object-fit: fill;
+        margin-bottom: 20px;
+        }
+        .footer-right { display: flex; gap: 40px; }
+        .footer-right h4 { margin-bottom: 10px; font-size: 18px; }
+        .footer-right a { display: block; margin-bottom: 8px; text-decoration: none; color: #656565; }
+        .footer-bottom {
+        text-align: center; padding: 15px;
+        border-top: 1px solid #ddd; font-size: 14px; color: #555;
+        width: 100%;
+        display: flex; flex-direction: row; justify-content:space-between; 
+        align-items: center;
+        }
+        .footer-container {
+        max-width: 90%;
+        display: flex; justify-content: center; align-items: center;
+        margin: 0 auto;
+        }
+        .btn-getIt{
+        margin-top: 15px;
+        padding: 6px 14px;
+        border: none; border-radius: 20px; cursor: pointer;
+        background: #1b4e9b; color: #fff; 
+        padding: 12px 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo"> 
+      <img src="/Project Images/Home/Group 2.png" alt="Insight Homecare Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../AboutPage.html">About Us</a></li>
+        <li><a href="../Bookings/BookingsMain.html">Bookings</a></li>
+        <li><a href="../Services.html">Services</a></li>
+        <li><a href="../Contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <button class="signin">Sign In</button>
+      <button class="register">Register</button>
+    </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Booking: Primary Care  & Hospital Review Services </h1>
+        <a href="../Bookings/BookingsMain.html" class="corner-link">
+            <div>
+                 <img src="../Project Images/Home/Component 2.png">
+            </div>
+        </a>  
+    </section>
+
+    <div class="primary-carebody">
+    <div class="patient-form-container">
+        <form id="patientForm">
+            <!-- Patient Information Section -->
+            <div class="form-section">
+                <h2 style="font-size: 40px;">Patient Information</h2>
+                
+                <div class="form-row" style="margin-bottom: 40px;">
+                    <div class="form-group">
+                        <label style="font-size: 20px;" for="patientName" class="required">Patient Full Name:</label>
+                        <input style="font-size: 17px;" type="text" id="patientName" name="patientName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="font-size: 20px;" class="required">Gender:</label>
+                        <div class="gender-group" >
+                            <div class="gender-option">
+                                <input type="radio" id="male" name="gender" value="male">
+                                <label for="male" style="font-size: 20px; padding-top: 10px;">Male</label>
+                            </div>
+                            <div class="gender-option">
+                                <input type="radio" id="female" name="gender" value="female">
+                                <label for="female" style="font-size: 20px; padding-top: 10px;">Female</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row"style="margin-bottom: 40px;">
+                    <div class="form-group">
+                        <label style="font-size: 20px;" for="patientAge" class="required">Patient Age:</label>
+                        <input style="font-size: 15px;" type="text" id="patientAge" name="patientAge" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="font-size: 20px;" for="caregiverName">Caregiver/Family Member Full Name:</label>
+                        <input style="font-size: 15px;" type="text" id="caregiverName" name="caregiverName">
+                    </div>
+                </div>
+                
+                <div class="form-row"style="margin-bottom: 40px;">
+                    <div class="form-group">
+                        <label style="font-size: 19px;"for="email" class="required">Email Address:</label>
+                        <input style="font-size: 15px;" type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="font-size: 19px;"for="phone" class="required">Phone/WhatsApp Number:</label>
+                        <input style="font-size: 15px;"type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+                
+                <div class="form-row"style="margin-bottom: 40px;">
+                    <div class="form-group">
+                        <label style="font-size: 19px;"for="emergencyContactName">Emergency Contact (Name):</label>
+                        <input style="font-size: 15px;" type="text" id="emergencyContactName" name="emergencyContactName">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="font-size: 19px;"for="emergencyContactPhone">(Phone):</label>
+                        <input style="font-size: 15px;" type="tel" id="emergencyContactPhone" name="emergencyContactPhone">
+                    </div>
+                </div>
+                
+                <div class="form-row"style="margin-bottom: 70px;">
+                    <div class="form-group">
+                        <label style="font-size: 19px;"for="address" class="required">Home Address / Location:</label>
+                        <input style="font-size: 15px;" type="text" id="address" name="address" required>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service Information Section -->
+            <div class="form-section">
+                <h2 style="font-size: 40px;">Service Information</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label style="font-size: 19px;" for="preferredDateTime" class="required">Preferred Start Date & Time:</label>
+                        <input type="datetime-local" id="preferredDateTime" name="preferredDateTime" required style="width: 450px; height: 45px; padding-left: 8px; padding-right: 8px; font-size: 18px; border: 1px solid #e2e0e0;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="font-size: 19px;" for="appointmentPurpose" class="required">Appointment Purpose:</label>
+                        <select style="font-size: 19px;" id="appointmentPurpose" name="appointmentPurpose" required>
+                            <option value="" disabled selected>Select purpose</option>
+                            <option value="new-consultation">New Consultation</option>
+                            <option value="follow-up">Follow-up</option>
+                            <option value="post-discharge-review">Post-Discharge Review</option>
+                            <option value="routine-checkup">Routine Health Check-up</option>
+                            <option value="chronic-condition">Chronic Condition Monitoring</option>
+                            <option value="medication-review">Medication Review & Adjustment</option>
+                            <option value="post-surgery">Post-Surgery Follow-up</option>
+                            <option value="specialist-referral">Specialist Referral Assessment</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label style="font-size: 19px;" for="referringDoctor">Referring Doctor or Hospital:</label>
+                        <input type="text" id="referringDoctor" name="referringDoctor">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="font-size: 19px;" for="referredDoctor">Referred Doctor or Hospital:</label>
+                        <input type="text" id="referredDoctor" name="referredDoctor">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label style="font-size: 19px;" for="symptoms" class="required">Symptoms/Concerns to be Addressed:</label>
+                        <textarea id="symptoms" name="symptoms" placeholder="Please describe any symptoms or concerns..." required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label style="font-size: 19px;" for="specialInstructions">Special Instructions or Notes:</label>
+                        <textarea id="specialInstructions" name="specialInstructions" placeholder="Any special instructions or notes..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" class="submit-btn">Submit</button>
+                <button type="button" class="clear-btn" id="clearForm">Clear</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Overlay for confirmation message -->
+    <div class="overlay" id="confirmationOverlay">
+        <div class="confirmation-box">
+            <div class="checkmark">✓</div>
+            <h2 class="confirmation-title">Service Successfully Booked</h2>
+            <p class="confirmation-message">Our team would reach out to you shortly within the next thirty (30) minutes.</p>
+            <button class="close-btn" id="closeOverlay">Close</button>
+        </div>
+    </div>
+</div>
+
+ <footer class="footer">
+    <div class="footer-left">
+      <img class="logoImg" src="/Project Images/Home/Group 2.png" alt="Insight Homecare Logo">
+      <p>Insight Homecare provides clear and easy-to-understand health-related information, resources, or services.</p>
+      <div class="social-icons">
+        <img class="sImg" src="/Project Images/Home/social icon.png" alt="Insight Homecare Logo">
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="nav-links">
+        <h4>Navigate</h4>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Bookings</a>
+        <a href="#">Services</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="contact-links">
+        <h4>Contact Us</h4>
+        <p style="margin-bottom: 10px;">insighthomecareGH@gmail.com</p>
+        <p>+233 536 557 648</p>
+        <button class="btn-getIt">Get in Touch</button>
+      </div>
+    </div>
+    
+   
+  </footer>
+  <div class="footer-container">
+    
+    <div class="footer-bottom">
+      <div>
+        <p>© 2025, Insight Homecare</p>
+      </div>
+      <div>
+        <p>Developed by KineTech Solutions</p>
+      </div>
+    </div>
+  </div>
+    <script>
+        // Get form and input elements
+        const form = document.getElementById('patientForm');
+        const clearButton = document.getElementById('clearForm');
+        const overlay = document.getElementById('confirmationOverlay');
+        const closeButton = document.getElementById('closeOverlay');
+        
+        // Form submission handler
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple form validation
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#e74c3c';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (isValid) {
+                // Show the confirmation overlay
+                overlay.style.display = 'flex';
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+        
+        // Clear form handler
+        clearButton.addEventListener('click', function() {
+            // Reset the form to clear all fields
+            form.reset();
+            
+            // Reset any custom styling
+            const fields = form.querySelectorAll('input, select, textarea');
+            fields.forEach(field => {
+                field.style.borderColor = '#ddd';
+            });
+        });
+        
+        // Close overlay handler
+        closeButton.addEventListener('click', function() {
+            // Hide the overlay
+            overlay.style.display = 'none';
+            
+            // Clear all form fields
+            form.reset();
+            
+            // Reset any custom styling
+            const fields = form.querySelectorAll('input, select, textarea');
+            fields.forEach(field => {
+                field.style.borderColor = '#ddd';
+            });
+        });
+        
+        // Close the overlay when clicking outside the confirmation box
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+                
+                // Clear all form fields
+                form.reset();
+                
+                // Reset any custom styling
+                const fields = form.querySelectorAll('input, select, textarea');
+                fields.forEach(field => {
+                    field.style.borderColor = '#ddd';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
